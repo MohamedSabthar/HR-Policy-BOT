@@ -1,0 +1,7 @@
+[package]
+org = "admin"
+name = "hr_policy_bot"
+version = "0.1.0"
+
+[build-options]
+sticky = true
