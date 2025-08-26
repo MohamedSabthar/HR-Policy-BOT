@@ -20,10 +20,11 @@ public function main() returns error? {
             select {id, name};
 
         foreach File file in files {
-            drive:File fileMeta = check driveClient->getFile(file.id, fields = "modifiedTime, trashed");
+            drive:File fileMeta = check driveClient->getFile(file.id, fields = "modifiedTime, trashed, kind");
             boolean? trashed = fileMeta.trashed;
             string? modifiedTime = fileMeta.modifiedTime;
-            if trashed is () || modifiedTime is () {
+            string? kind = fileMeta.kind;
+            if trashed is true? || modifiedTime is () || kind !is "drive#file" {
                 continue;
             }
 
