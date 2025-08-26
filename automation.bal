@@ -4,14 +4,8 @@ import ballerina/log;
 import ballerina/time;
 import ballerinax/googleapis.drive;
 
-type File record {|
-    string id;
-    string name;
-|};
-
 public function main() returns error? {
     do {
-        string policyFolderId = "1dq5Y3scFLAOUUqtjqs_JOb-9kFTv_CLY";
         stream<drive:File> filesStream = check driveClient->getAllFiles(filterString = string `'${policyFolderId}' in parents`);
         File[] files = from var file in filesStream
             let string? name = file.name

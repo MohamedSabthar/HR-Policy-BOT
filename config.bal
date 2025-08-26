@@ -4,3 +4,4 @@ configurable string clientId = ?;
 configurable string clientSecret = ?;
 configurable string devantServiceUrl = ?;
 configurable string devantAccessToken = ?;
+configurable string policyFolderId = ?;
