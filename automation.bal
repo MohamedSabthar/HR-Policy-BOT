@@ -24,19 +24,30 @@ public function main() returns error? {
 
             drive:FileContent fileContent = check driveClient->getFileContent(file.id);
             byte[] content = fileContent.content;
-            ai:BinaryDocument doc = {content, metadata: {fileName: file.name, modifiedAt: check time:utcFromString(modifiedTime)}};
+            time:Utc modifiedAt = check time:utcFromString(modifiedTime);
+            io:println(modifiedAt);
+            ai:BinaryDocument doc = {content, metadata: {fileName: file.name, modifiedAt}};
             io:println("Ingesting document: ", file.name);
 
-            // TOOD: before ingesting data get the chunk from knowledgebase using just with metadata filtering with filename.
-            // (without providing a target embedding vector)
-            // then; check the metadata modifiedAt time and compare it with current files modifietAt time
-            // if there is a difference, delete all the chunks which has the same filename metadata property
-            // and ingest the newly updated document, Otherwise skip ingesting the document back again
+            ai:MetadataFilters filters = {filters: [{'key: "fileName", value: file.name}]};
+            ai:VectorStoreQuery query = {filters};
+            ai:VectorMatch[] 'matches = check vectorStore.query(query);
+            
+            if 'matches.length() > 0 {
+                ai:VectorMatch first = 'matches[0];
+                io:println("first", first.chunk.metadata , "second" , modifiedAt);
+                if first.chunk.metadata?.modifiedAt != modifiedAt {
+                    check policyKb.deleteByFilter(filters);
+                    check policyKb.ingest(doc);
+                } else {
+                    io:println("Document Already Ingested: ", file.name);
+                    return;
+                }
+            }
 
             check policyKb.ingest(doc);
             io:println("Ingested document: ", file.name);
         }
-
         io:println("Ingesion DONE");
     } on fail error e {
         log:printError("Error occurred", 'error = e);

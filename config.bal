@@ -5,3 +5,7 @@ configurable string clientSecret = ?;
 configurable string devantServiceUrl = ?;
 configurable string devantAccessToken = ?;
 configurable string policyFolderId = ?;
+configurable string storeHostName = ?;
+configurable string storeUserName = ?;
+configurable string storePassword = ?;
+configurable string storeDatabaseName = ?;

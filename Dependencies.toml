@@ -18,6 +18,7 @@ dependencies = [
 	{org = "ballerina", name = "log"},
 	{org = "ballerina", name = "time"},
 	{org = "ballerinax", name = "ai.devant"},
+	{org = "ballerinax", name = "ai.weaviate"},
 	{org = "ballerinax", name = "googleapis.drive"}
 ]
 modules = [
@@ -27,7 +28,7 @@ modules = [
 [[package]]
 org = "ballerina"
 name = "ai"
-version = "1.4.1"
+version = "1.5.3"
 dependencies = [
 	{org = "ballerina", name = "constraint"},
 	{org = "ballerina", name = "data.jsondata"},
@@ -38,6 +39,7 @@ dependencies = [
 	{org = "ballerina", name = "jballerina.java"},
 	{org = "ballerina", name = "lang.array"},
 	{org = "ballerina", name = "lang.regexp"},
+	{org = "ballerina", name = "lang.runtime"},
 	{org = "ballerina", name = "log"},
 	{org = "ballerina", name = "math.vector"},
 	{org = "ballerina", name = "mcp"},
@@ -95,7 +97,7 @@ dependencies = [
 [[package]]
 org = "ballerina"
 name = "data.jsondata"
-version = "1.1.1"
+version = "1.1.2"
 dependencies = [
 	{org = "ballerina", name = "jballerina.java"},
 	{org = "ballerina", name = "lang.object"}
@@ -124,7 +126,7 @@ dependencies = [
 [[package]]
 org = "ballerina"
 name = "http"
-version = "2.14.4"
+version = "2.14.5"
 dependencies = [
 	{org = "ballerina", name = "auth"},
 	{org = "ballerina", name = "cache"},
@@ -254,6 +256,14 @@ dependencies = [
 
 [[package]]
 org = "ballerina"
+name = "lang.transaction"
+version = "0.0.0"
+dependencies = [
+	{org = "ballerina", name = "jballerina.java"}
+]
+
+[[package]]
+org = "ballerina"
 name = "lang.value"
 version = "0.0.0"
 dependencies = [
@@ -263,7 +273,7 @@ dependencies = [
 [[package]]
 org = "ballerina"
 name = "log"
-version = "2.12.0"
+version = "2.13.0"
 dependencies = [
 	{org = "ballerina", name = "io"},
 	{org = "ballerina", name = "jballerina.java"},
@@ -282,7 +292,7 @@ version = "1.2.0"
 [[package]]
 org = "ballerina"
 name = "mcp"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
 	{org = "ballerina", name = "http"},
 	{org = "ballerina", name = "jballerina.java"},
@@ -392,6 +402,24 @@ dependencies = [
 ]
 
 [[package]]
+org = "ballerinai"
+name = "transaction"
+version = "0.0.0"
+dependencies = [
+	{org = "ballerina", name = "cache"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "io"},
+	{org = "ballerina", name = "jballerina.java"},
+	{org = "ballerina", name = "lang.runtime"},
+	{org = "ballerina", name = "lang.transaction"},
+	{org = "ballerina", name = "lang.value"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "task"},
+	{org = "ballerina", name = "time"},
+	{org = "ballerina", name = "uuid"}
+]
+
+[[package]]
 org = "ballerinax"
 name = "ai.devant"
 version = "1.0.0"
@@ -404,6 +432,22 @@ dependencies = [
 ]
 modules = [
 	{org = "ballerinax", packageName = "ai.devant", moduleName = "ai.devant"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "ai.weaviate"
+version = "1.0.1"
+dependencies = [
+	{org = "ballerina", name = "ai"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "time"},
+	{org = "ballerina", name = "uuid"},
+	{org = "ballerinai", name = "transaction"},
+	{org = "ballerinax", name = "weaviate"}
+]
+modules = [
+	{org = "ballerinax", packageName = "ai.weaviate", moduleName = "ai.weaviate"}
 ]
 
 [[package]]
@@ -431,5 +475,15 @@ dependencies = [
 ]
 modules = [
 	{org = "ballerinax", packageName = "googleapis.drive", moduleName = "googleapis.drive"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "weaviate"
+version = "1.0.2"
+dependencies = [
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "url"},
+	{org = "ballerinai", name = "observe"}
 ]
 

@@ -1,0 +1,7 @@
+curl --location 'http://localhost:8080/v1/schema' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer mock-token' \
+--data '{
+        "class": "TestCollection",
+        "vectorizer": "none"
+      }'

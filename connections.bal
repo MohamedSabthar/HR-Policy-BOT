@@ -1,5 +1,6 @@
 import ballerina/ai;
 import ballerinax/ai.devant;
+import ballerinax/ai.weaviate;
 import ballerinax/googleapis.drive;
 
 final drive:Client driveClient = check new ({
@@ -12,7 +13,7 @@ final drive:Client driveClient = check new ({
 });
 
 final devant:Chunker chunker = check new devant:Chunker(devantServiceUrl, devantAccessToken);
-final ai:InMemoryVectorStore vectorStore = check new ();
+final weaviate:VectorStore vectorStore = check new ("http://localhost:8080", "mock-token", config = {collectionName: "TestCollection"});
 final ai:Wso2EmbeddingProvider embeddingModel = check ai:getDefaultEmbeddingProvider();
 final ai:VectorKnowledgeBase policyKb = new (vectorStore, embeddingModel, chunker);
 final ai:Wso2ModelProvider aiWso2modelprovider = check ai:getDefaultModelProvider();
