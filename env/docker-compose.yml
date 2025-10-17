@@ -61,7 +61,7 @@ services:
     - "8080:8080"
     - "50051:50051"
     volumes:
-    - my_data:/var/lib/weaviate
+    - my_data1:/var/lib/weaviate
     restart: on-failure:0
     environment:
       QUERY_DEFAULTS_LIMIT: 25
@@ -74,4 +74,4 @@ services:
       ENABLE_MODULES: 'text2vec-cohere,text2vec-huggingface,text2vec-palm,text2vec-openai,generative-openai,generative-cohere,generative-palm,ref2vec-centroid,reranker-cohere,qna-openai'
       CLUSTER_HOSTNAME: 'node1'
 volumes:
-  my_data:
+  my_data1:

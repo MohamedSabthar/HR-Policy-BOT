@@ -3,6 +3,7 @@ import ballerina/io;
 import ballerina/log;
 import ballerina/time;
 import ballerinax/googleapis.drive;
+import ballerinax/jaeger as _;
 
 public function main() returns error? {
     do {
@@ -29,21 +30,21 @@ public function main() returns error? {
             ai:BinaryDocument doc = {content, metadata: {fileName: file.name, modifiedAt}};
             io:println("Ingesting document: ", file.name);
 
-            ai:MetadataFilters filters = {filters: [{'key: "fileName", value: file.name}]};
-            ai:VectorStoreQuery query = {filters};
-            ai:VectorMatch[] 'matches = check vectorStore.query(query);
+            // ai:MetadataFilters filters = {filters: [{'key: "fileName", value: file.name}]};
+            // ai:VectorStoreQuery query = {filters};
+            // ai:VectorMatch[] 'matches = check vectorStore.query(query);
             
-            if 'matches.length() > 0 {
-                ai:VectorMatch first = 'matches[0];
-                io:println("first", first.chunk.metadata , "second" , modifiedAt);
-                if first.chunk.metadata?.modifiedAt != modifiedAt {
-                    check policyKb.deleteByFilter(filters);
-                    check policyKb.ingest(doc);
-                } else {
-                    io:println("Document Already Ingested: ", file.name);
-                    return;
-                }
-            }
+            // if 'matches.length() > 0 {
+            //     ai:VectorMatch first = 'matches[0];
+            //     io:println("first", first.chunk.metadata , "second" , modifiedAt);
+            //     if first.chunk.metadata?.modifiedAt != modifiedAt {
+            //         check policyKb.deleteByFilter(filters);
+            //         check policyKb.ingest(doc);
+            //     } else {
+            //         io:println("Document Already Ingested: ", file.name);
+            //         return;
+            //     }
+            // }
 
             check policyKb.ingest(doc);
             io:println("Ingested document: ", file.name);
